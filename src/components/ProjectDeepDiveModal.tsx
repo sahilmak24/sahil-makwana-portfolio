@@ -47,7 +47,7 @@ const ProjectDeepDiveModal = ({ project, onClose, onAskRag }: ProjectDeepDiveMod
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[110] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md"
+          className="fixed inset-0 z-[110] flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md"
           onClick={onClose}
         >
           <motion.div
@@ -56,32 +56,32 @@ const ProjectDeepDiveModal = ({ project, onClose, onAskRag }: ProjectDeepDiveMod
             exit={{ scale: 0.96, opacity: 0, y: 20 }}
             transition={{ duration: 0.25 }}
             onClick={(e) => e.stopPropagation()}
-            className={`relative w-full max-w-4xl max-h-[88vh] bg-slate-950/95 border ${styles.border} rounded-2xl overflow-hidden shadow-[0_25px_70px_rgba(0,0,0,0.8)] flex flex-col`}
+            className={`relative w-full max-w-4xl max-h-[90vh] sm:max-h-[88vh] bg-slate-950/95 border ${styles.border} rounded-2xl overflow-hidden shadow-[0_25px_70px_rgba(0,0,0,0.8)] flex flex-col`}
           >
             {/* Header */}
-            <div className="flex items-start justify-between gap-4 p-6 border-b border-white/10 bg-black/50">
+            <div className="flex items-start justify-between gap-3 p-4 sm:p-6 border-b border-white/10 bg-black/50">
               <div>
-                <div className="flex flex-wrap items-center gap-3 mb-2">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-1.5 sm:mb-2">
                   <span className={`px-2.5 py-0.5 text-xs font-mono rounded-full border ${styles.badge}`}>
                     Architecture Deep Dive
                   </span>
                   <span className="text-xs font-mono text-slate-400">{project.period}</span>
                 </div>
-                <h3 className="text-2xl font-bold text-white">{project.title}</h3>
-                <p className="text-sm text-slate-300 mt-1">{project.tagline}</p>
+                <h3 className="text-xl sm:text-2xl font-bold text-white">{project.title}</h3>
+                <p className="text-xs sm:text-sm text-slate-300 mt-1">{project.tagline}</p>
               </div>
               <button
                 onClick={onClose}
                 aria-label="Close architecture modal"
-                className="text-slate-400 hover:text-white transition-colors p-1.5 rounded-lg hover:bg-white/10 cursor-pointer"
+                className="text-slate-400 hover:text-white transition-colors p-1.5 rounded-lg hover:bg-white/10 cursor-pointer shrink-0"
               >
                 <X size={22} />
               </button>
             </div>
 
             {/* Body */}
-            <div className="overflow-y-auto p-6 space-y-6">
-              <div className="bg-white/[0.03] border border-white/10 rounded-xl p-5">
+            <div className="overflow-y-auto p-4 sm:p-6 space-y-5 sm:space-y-6">
+              <div className="bg-white/[0.03] border border-white/10 rounded-xl p-4 sm:p-5">
                 <p className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
                   {project.role}
                 </p>
@@ -102,12 +102,17 @@ const ProjectDeepDiveModal = ({ project, onClose, onAskRag }: ProjectDeepDiveMod
               <ArchitectureFlow stages={project.architectureFlow} accent={project.accent} />
 
               {project.architectureDiagram && (
-                <div className="bg-black/60 border border-white/10 rounded-xl p-5">
-                  <div className="flex items-center gap-2 text-sm font-semibold text-white mb-3">
-                    <Layers size={16} className={styles.bullet} />
-                    System Topology Diagram
+                <div className="bg-black/60 border border-white/10 rounded-xl p-4 sm:p-5">
+                  <div className="flex items-center justify-between gap-2 text-sm font-semibold text-white mb-3">
+                    <div className="flex items-center gap-2">
+                      <Layers size={16} className={styles.bullet} />
+                      <span>System Topology Diagram</span>
+                    </div>
+                    <span className="sm:hidden text-[10px] font-mono text-slate-400">
+                      Swipe →
+                    </span>
                   </div>
-                  <pre className="text-[11px] sm:text-xs font-mono text-cyan-200/90 overflow-x-auto leading-relaxed whitespace-pre">
+                  <pre className="text-[10px] sm:text-xs font-mono text-cyan-200/90 overflow-x-auto leading-relaxed whitespace-pre pb-1">
                     {project.architectureDiagram}
                   </pre>
                 </div>

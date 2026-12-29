@@ -64,7 +64,7 @@ function App() {
   }, [cursorX, cursorY]);
 
   return (
-    <div className="relative z-10 min-h-screen font-sans">
+    <div className="relative z-10 min-h-screen font-sans overflow-x-hidden">
       {/* Scroll Progress Bar */}
       <motion.div
         className="fixed top-0 left-0 right-0 h-1 origin-left bg-gradient-to-r from-cyan-500 via-purple-500 to-cyan-500 z-[9999] shadow-[0_0_15px_rgba(6,182,212,0.8)]"
@@ -73,7 +73,7 @@ function App() {
       
       {/* Custom Trailing Cursor */}
       <motion.div
-        className="fixed top-0 left-0 w-8 h-8 rounded-full border border-cyan-400/50 pointer-events-none z-[9999] flex items-center justify-center hidden md:flex"
+        className="fixed top-0 left-0 w-8 h-8 rounded-full border border-cyan-400/50 pointer-events-none z-[9999] items-center justify-center hidden md:flex"
         style={{
           x: cursorXSpring,
           y: cursorYSpring,

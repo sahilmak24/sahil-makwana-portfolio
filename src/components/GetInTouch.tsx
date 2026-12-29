@@ -1,6 +1,5 @@
 import { Mail, Phone } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
-import { motion } from 'framer-motion';
 
 const GetInTouch = () => {
   const contactLinks = [
@@ -31,61 +30,50 @@ const GetInTouch = () => {
   ];
 
   return (
-    <section className="py-20 px-6 lg:px-12 relative" id="contact">
+    <section className="py-16 md:py-24 px-3 sm:px-6 lg:px-12 relative" id="contact">
       <div className="w-full">
-        <motion.h2 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-3xl md:text-4xl font-bold text-center mb-12 text-slate-100"
-        >
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-8 sm:mb-12 text-slate-100">
           Get In Touch
-        </motion.h2>
+        </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {contactLinks.map((contact, index) => (
-            <motion.a
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+          {contactLinks.map((contact) => (
+            <a
               key={contact.name}
               href={contact.link}
               target="_blank"
               rel="noreferrer"
-              initial={{ opacity: 0, y: 50, filter: 'blur(10px)' }}
-              whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              whileHover={{ scale: 1.05, rotateY: 5, rotateX: -5 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.8, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="flex items-center p-6 rounded-2xl bg-slate-800/40 hover:bg-slate-800/60 border border-white/5 hover:border-cyan-500/30 hover:shadow-[0_20px_40px_rgba(6,182,212,0.15)] transition-all duration-500 group transform-gpu"
+              className="flex items-center p-4 sm:p-6 rounded-2xl bg-slate-800/40 hover:bg-slate-800/60 border border-white/5 hover:border-cyan-500/30 hover:shadow-[0_20px_40px_rgba(6,182,212,0.15)] transition-all duration-300 group min-w-0 md:hover:-translate-y-1"
             >
-              <div className="mr-6 transition-transform duration-300 group-hover:scale-110">
+              <div className="mr-4 sm:mr-6 shrink-0 transition-transform duration-300 group-hover:scale-110">
                 {contact.icon}
               </div>
-              <div>
-                <h3 className="text-lg font-semibold text-slate-200">{contact.name}</h3>
-                <p className="text-slate-400 mt-1">{contact.value}</p>
+              <div className="min-w-0 flex-1">
+                <h3 className="text-base sm:text-lg font-semibold text-slate-200">{contact.name}</h3>
+                <p className="text-slate-400 mt-0.5 text-xs sm:text-base break-all sm:break-normal">
+                  {contact.value}
+                </p>
               </div>
-            </motion.a>
+            </a>
           ))}
         </div>
 
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
-          className="mt-20 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6"
-        >
-          <span className="text-slate-300 text-lg sm:text-xl font-medium flex items-center">
-            Available for Full-Time Opportunities <span className="text-slate-500 ml-4 hidden sm:inline">•</span>
+        <div className="mt-12 sm:mt-16 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 text-center">
+          <span className="text-slate-300 text-base sm:text-xl font-medium flex items-center">
+            Available for Full-Time Opportunities{' '}
+            <span className="text-slate-500 ml-4 hidden sm:inline">•</span>
           </span>
-          <a 
-            href="mailto:sahil.pravin.makwana@gmail.com" 
-            className="bg-white text-black px-6 py-3 rounded-full font-semibold text-lg hover:bg-slate-200 transition-colors duration-300 hover:scale-105 active:scale-95"
+          <a
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=sahil.pravin.makwana@gmail.com"
+          target="_blank"
+          rel="noreferrer"
+          className="bg-white text-black px-6 py-3 rounded-full font-semibold text-sm sm:text-lg hover:bg-slate-200 transition-colors duration-300 hover:scale-105 active:scale-95"
           >
-            Let's build something great.
-          </a>
-        </motion.div>
+          Let's build something great.
+        </a>
       </div>
-    </section>
+    </div>
+    </section >
   );
 };
 

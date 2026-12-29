@@ -3,7 +3,7 @@ import { Mail, Phone } from 'lucide-react';
 
 const Footer = () => {
   return (
-    <footer className="py-12 px-6 lg:px-12 border-t border-white/10 mt-32 backdrop-blur-md bg-black/40">
+    <footer className="py-10 px-4 sm:px-6 lg:px-12 border-t border-white/10 mt-16 sm:mt-24 backdrop-blur-md bg-black/40">
       <div className="w-full flex flex-col items-center">
         <div className="flex gap-8 mb-8">
           <a href="https://github.com/sahilmak24" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-cyan-400 hover:-translate-y-1 transition-all duration-300">

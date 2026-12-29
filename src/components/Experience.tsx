@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { Layers, Sparkles } from 'lucide-react';
 import ArchitectureFlow from './ArchitectureFlow';
 import { PROJECT_DEEP_DIVES, type ProjectDeepDive } from '../data/knowledgeBase';
@@ -68,121 +67,160 @@ const EXPERIENCE_PROJECTS: ExperienceProjectItem[] = [
   },
 ];
 
-const ExperienceProjectCard = ({
-  project,
-  onOpenDeepDive,
-  onAskRag,
-}: {
-  project: ExperienceProjectItem;
-  onOpenDeepDive: (projectId: string) => void;
-  onAskRag: (projectId: string) => void;
-}) => {
-  const deepDive: ProjectDeepDive | undefined = PROJECT_DEEP_DIVES[project.id];
-
-  return (
-    <div className="bg-black/30 p-6 rounded-xl border border-white/5">
-      <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-3">
-        <h4 className="text-xl font-bold text-white">{project.title}</h4>
-        <span className="text-slate-400 text-sm sm:border-l sm:border-slate-600 sm:pl-2">
-          — {project.subtitle}
-        </span>
-      </div>
-
-      <ul className="space-y-2 text-slate-200 text-sm leading-relaxed">
-        {project.bullets.map((bullet) => (
-          <li key={bullet} className="flex gap-3">
-            <span className={`${project.bulletColor} mt-0.5`}>▹</span>
-            <span>{bullet}</span>
-          </li>
-        ))}
-      </ul>
-
-      {deepDive && (
-        <ArchitectureFlow
-          stages={deepDive.architectureFlow}
-          accent={deepDive.accent}
-          compact
-        />
-      )}
-
-      <div className="flex flex-wrap items-center gap-2 mt-4 pt-4 border-t border-white/5">
-        <button
-          type="button"
-          onClick={() => onOpenDeepDive(project.id)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200 hover:text-cyan-300 hover:border-cyan-500/40 hover:bg-cyan-500/10 transition-colors cursor-pointer"
-        >
-          <Layers size={13} className="text-cyan-400" />
-          Architecture & Deep Dive
-        </button>
-        <button
-          type="button"
-          onClick={() => onAskRag(project.id)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-xs font-medium text-cyan-300 hover:bg-cyan-500/20 transition-colors cursor-pointer"
-        >
-          <Sparkles size={13} />
-          Ask AI about this
-        </button>
-      </div>
+  const ProjectActionButtons = ({
+    projectId,
+    onOpenDeepDive,
+    onAskRag,
+  }: {
+    projectId: string;
+    onOpenDeepDive: (projectId: string) => void;
+    onAskRag: (projectId: string) => void;
+  }) => (
+    <div className="flex flex-wrap items-center gap-2 mt-4 pt-3.5 border-t border-white/10">
+      <button
+        type="button"
+        onClick={() => onOpenDeepDive(projectId)}
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200 hover:text-cyan-300 hover:border-cyan-500/40 hover:bg-cyan-500/10 transition-colors cursor-pointer"
+      >
+        <Layers size={13} className="text-cyan-400 shrink-0" />
+        <span>Architecture &amp; Deep Dive</span>
+      </button>
+      <button
+        type="button"
+        onClick={() => onAskRag(projectId)}
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-xs font-medium text-cyan-300 hover:bg-cyan-500/20 transition-colors cursor-pointer"
+      >
+        <Sparkles size={13} className="shrink-0" />
+        <span>Ask AI about this</span>
+      </button>
     </div>
   );
+
+  const ProjectContent = ({
+    project,
+    onOpenDeepDive,
+    onAskRag,
+  }: {
+    project: ExperienceProjectItem;
+    onOpenDeepDive: (projectId: string) => void;
+    onAskRag: (projectId: string) => void;
+  }) => {
+    const deepDive: ProjectDeepDive | undefined = PROJECT_DEEP_DIVES[project.id];
+
+    return (
+        <>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 mb-3">
+            <h4 className="text-lg sm:text-xl font-bold text-white">{project.title}</h4>
+            <span className="text-slate-400 text-xs sm:text-sm sm:border-l sm:border-slate-600 sm:pl-2">
+              — {project.subtitle}
+            </span>
+          </div>
+
+          <ul className="space-y-2 text-slate-200 text-xs sm:text-sm leading-relaxed">
+            {project.bullets.map((bullet) => (
+              <li key={bullet} className="flex gap-2.5 sm:gap-3">
+                <span className={`${project.bulletColor} mt-0.5 shrink-0`}>▹</span>
+                <span className="min-w-0 break-words">{bullet}</span>
+              </li>
+            ))}
+          </ul>
+
+          {deepDive && (
+            <ArchitectureFlow
+              stages={deepDive.architectureFlow}
+              accent={deepDive.accent}
+              compact
+            />
+          )}
+
+        <ProjectActionButtons
+          projectId={project.id}
+          onOpenDeepDive={onOpenDeepDive}
+          onAskRag={onAskRag}
+        />
+      </>
+    );
+  };
+
+    const Experience = ({ onOpenDeepDive, onAskRag }: ExperienceProps) => {
+      return (
+          <section id="experience" className="py-16 md:py-24 px-3 sm:px-6 lg:px-12 w-full">
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-200 mb-8 sm:mb-14 flex items-center gap-4">
+              Professional Experience
+              <div className="h-px bg-white/10 flex-grow ml-2 sm:ml-4"></div>
+            </h2>
+
+                {/* MOBILE EXPERIENCE VIEW (< md): Full-width native stack without left timeline indentation */}
+                <div className="md:hidden space-y-5">
+                  <div className="rounded-2xl bg-black/70 border border-white/10 backdrop-blur-xl p-4 space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="text-lg font-bold text-white">Full Stack Developer</h3>
+                      <span className="px-2.5 py-0.5 bg-cyan-500/10 border border-cyan-500/30 rounded-full text-cyan-300 font-mono text-[11px]">
+                        Feb 2026 – Present
+                      </span>
+                    </div>
+                    <h4 className="text-sm text-cyan-400 font-medium">
+                      Radiaant Captive India Pvt. Ltd. · Pune
+                    </h4>
+                  </div>
+
+                    <div className="space-y-4">
+                      {EXPERIENCE_PROJECTS.map((project) => (
+                        <div
+                          key={project.id}
+                          className="rounded-2xl bg-black/70 border border-white/10 backdrop-blur-xl p-3.5"
+                        >
+                          <ProjectContent
+                            project={project}
+                            onOpenDeepDive={onOpenDeepDive}
+                            onAskRag={onAskRag}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* DESKTOP EXPERIENCE VIEW (>= md): Timeline rail + glass panel */}
+                  <div className="hidden md:block relative border-l border-white/10 ml-4 lg:ml-8 space-y-12 pb-6">
+                    <div className="relative pl-10 lg:pl-14 group">
+                      <div className="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-cyan-500 shadow-[0_0_15px_rgba(6,182,212,0.6)] group-hover:scale-125 transition-transform duration-300"></div>
+
+                      <div className="glass-panel p-8 lg:p-10 hover:border-cyan-500/50 hover:shadow-[0_20px_40px_rgba(6,182,212,0.15)] transition-all relative">
+                        <div className="flex flex-col xl:flex-row xl:items-center justify-between mb-8 gap-4">
+                          <div>
+                            <h3 className="text-2xl font-bold text-white group-hover:text-cyan-300 transition-colors">
+                              Full Stack Developer
+                            </h3>
+                            <h4 className="text-lg text-cyan-400 font-medium mt-1">
+                              Radiaant Captive India Pvt. Ltd. · Pune
+                            </h4>
+                          </div>
+                          <div className="text-left xl:text-right">
+                            <span className="inline-block px-3 py-1 bg-white/5 border border-white/10 rounded-full text-slate-300 font-mono text-sm">
+                              Feb 2026 – Present
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="space-y-6">
+                          {EXPERIENCE_PROJECTS.map((project) => (
+                            <div
+                              key={project.id}
+                              className="bg-black/40 p-6 rounded-xl border border-white/10"
+                            >
+                              <ProjectContent
+                                project={project}
+                                onOpenDeepDive={onOpenDeepDive}
+                                onAskRag={onAskRag}
+                              />
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                  </div>
+                </div>
+              </section>
+              );
 };
 
-const Experience = ({ onOpenDeepDive, onAskRag }: ExperienceProps) => {
-  return (
-    <section id="experience" className="py-32 px-6 lg:px-12 w-full">
-      <motion.h2
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-100px' }}
-        transition={{ duration: 0.6 }}
-        className="text-3xl font-bold text-slate-200 mb-20 flex items-center gap-4"
-      >
-        Professional Experience
-        <div className="h-px bg-white/10 flex-grow ml-4"></div>
-      </motion.h2>
-
-      <div className="relative border-l border-white/10 ml-4 md:ml-8 space-y-16 pb-8">
-        <div className="relative pl-8 md:pl-16 group">
-          <div className="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-cyan-500 shadow-[0_0_15px_rgba(6,182,212,0.6)] group-hover:scale-125 transition-transform duration-300"></div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 50, filter: 'blur(10px)' }}
-            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="glass-panel p-8 md:p-10 hover:border-cyan-500/50 hover:shadow-[0_20px_40px_rgba(6,182,212,0.15)] transition-all relative transform-gpu"
-          >
-            <div className="flex flex-col xl:flex-row xl:items-center justify-between mb-8 gap-4">
-              <div>
-                <h3 className="text-2xl font-bold text-white group-hover:text-cyan-300 transition-colors">
-                  Full Stack Developer
-                </h3>
-                <h4 className="text-lg text-cyan-400 font-medium mt-1">
-                  Radiaant Captive India Pvt. Ltd. · Pune
-                </h4>
-              </div>
-              <div className="text-left xl:text-right">
-                <span className="inline-block px-3 py-1 bg-white/5 border border-white/10 rounded-full text-slate-300 font-mono text-sm">
-                  Feb 2026 – Present
-                </span>
-              </div>
-            </div>
-
-            <div className="space-y-6">
-              {EXPERIENCE_PROJECTS.map((project) => (
-                <ExperienceProjectCard
-                  key={project.id}
-                  project={project}
-                  onOpenDeepDive={onOpenDeepDive}
-                  onAskRag={onAskRag}
-                />
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-export default Experience;
+              export default Experience;

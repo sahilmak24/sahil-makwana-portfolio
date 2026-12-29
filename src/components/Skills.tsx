@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { Cloud, Cpu, Database, Layout, Radio, Server } from 'lucide-react';
 import type { ReactNode } from 'react';
 
@@ -85,47 +84,32 @@ const SKILL_CATEGORIES: SkillCategory[] = [
 
 const Skills = () => {
   return (
-    <section id="skills" className="py-32 px-6 lg:px-12 w-full">
-      <motion.h2
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-100px' }}
-        transition={{ duration: 0.6 }}
-        className="text-3xl font-bold text-slate-200 mb-16 flex items-center gap-4"
-      >
+    <section id="skills" className="py-16 md:py-24 px-3 sm:px-6 lg:px-12 w-full">
+      <h2 className="text-2xl sm:text-3xl font-bold text-slate-200 mb-8 sm:mb-14 flex items-center gap-4">
         Technical Arsenal
-        <div className="h-px bg-white/10 flex-grow ml-4"></div>
-      </motion.h2>
+        <div className="h-px bg-white/10 flex-grow ml-2 sm:ml-4"></div>
+      </h2>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {SKILL_CATEGORIES.map((category, catIdx) => (
-          <motion.div
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8">
+        {SKILL_CATEGORIES.map((category) => (
+          <div
             key={category.title}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            whileHover={{ scale: 1.03, y: -8 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55, delay: catIdx * 0.08 }}
-            className={`glass-panel p-8 group ${category.accent.hover} relative overflow-hidden`}
+            className={`glass-panel p-4 sm:p-8 group ${category.accent.hover} relative overflow-hidden md:hover:-translate-y-1.5`}
           >
-            <div className={`absolute -right-8 -top-8 transition-colors duration-500 ${category.accent.bgIcon}`}>
-              <div className="scale-[5] origin-top-right opacity-80">{category.icon}</div>
+            <div className={`absolute -right-8 -top-8 transition-colors duration-500 ${category.accent.bgIcon} pointer-events-none`}>
+              <div className="scale-[4.5] sm:scale-[5] origin-top-right opacity-80">{category.icon}</div>
             </div>
 
             <div className="relative z-10">
-              <div className="flex items-center gap-4 mb-6">
-                <div className={`p-3 rounded-lg ${category.accent.badge}`}>{category.icon}</div>
-                <h3 className="text-xl font-bold text-white">{category.title}</h3>
+              <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
+                <div className={`p-2.5 sm:p-3 rounded-lg ${category.accent.badge}`}>{category.icon}</div>
+                <h3 className="text-lg sm:text-xl font-bold text-white">{category.title}</h3>
               </div>
 
-              <div className="flex flex-col gap-3">
-                {category.skills.map((skill, index) => (
-                  <motion.div
+              <div className="flex flex-col gap-2.5 sm:gap-3">
+                {category.skills.map((skill) => (
+                  <div
                     key={skill}
-                    initial={{ opacity: 0, x: -16 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.15 + index * 0.05, duration: 0.4 }}
                     className="flex items-center gap-3"
                   >
                     <div
@@ -134,11 +118,11 @@ const Skills = () => {
                     <span className="text-slate-200 font-medium text-sm sm:text-base group-hover:text-white transition-colors">
                       {skill}
                     </span>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </div>
-          </motion.div>
+          </div>
         ))}
       </div>
     </section>
