@@ -67,14 +67,9 @@ const Education = () => {
         <p className="text-slate-300 text-sm sm:text-xl flex flex-col sm:flex-row items-center justify-center gap-3">
           <span>Available for Full-Time Opportunities</span>
           <span className="hidden sm:inline text-slate-500">•</span>
-            <a
-              href="https://mail.google.com/mail/?view=cm&fs=1&to=sahil.pravin.makwana@gmail.com"
-              target="_blank"
-              rel="noreferrer"
-              className="text-black bg-white font-medium px-4 py-2 rounded-full inline-block text-sm sm:text-base hover:bg-slate-200 transition-colors duration-300 hover:scale-105 active:scale-95"
-            >
-              Let's build something great.
-        </a>
+          <span className="text-black bg-white font-medium px-4 py-2 rounded-full inline-block text-sm sm:text-base select-none">
+            Let's build something great.
+          </span>
       </p>
     </div>
     </section >

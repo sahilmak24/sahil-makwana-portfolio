@@ -63,16 +63,11 @@ const GetInTouch = () => {
             Available for Full-Time Opportunities{' '}
             <span className="text-slate-500 ml-4 hidden sm:inline">•</span>
           </span>
-          <a
-          href="https://mail.google.com/mail/?view=cm&fs=1&to=sahil.pravin.makwana@gmail.com"
-          target="_blank"
-          rel="noreferrer"
-          className="bg-white text-black px-6 py-3 rounded-full font-semibold text-sm sm:text-lg hover:bg-slate-200 transition-colors duration-300 hover:scale-105 active:scale-95"
-          >
-          Let's build something great.
-        </a>
+          <span className="bg-white text-black px-5 py-2.5 sm:px-6 sm:py-3 rounded-full font-semibold text-sm sm:text-lg select-none">
+            Let's build something great.
+          </span>
+        </div>
       </div>
-    </div>
     </section >
   );
 };
